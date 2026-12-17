@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these results."
+title: "Triangle covers in split graphs via maximum exterior packings"
+type: software
+authors:
+  - family-names: Meng
+    given-names: Yilong
+    affiliation: Central South University of Forestry and Technology
+  - family-names: Liu
+    given-names: Kailin
+    affiliation: Central South University of Forestry and Technology
+repository-code: "https://github.com/swat22544/tuza-split-graphs"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Triangle covers in split graphs via maximum exterior packings"
+  authors:
+    - family-names: Meng
+      given-names: Yilong
+    - family-names: Liu
+      given-names: Kailin
+  year: 2026
+  url: "https://github.com/swat22544/tuza-split-graphs/blob/main/paper/manuscript.pdf"

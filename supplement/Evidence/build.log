@@ -1,0 +1,189 @@
+✔ [3137/3185] Built HallSurplus (1.7s)
+✔ [3138/3185] Built SharpArithmetic (1.0s)
+✔ [3139/3185] Built Konig (2.4s)
+✔ [3140/3185] Built FairSigns (4.3s)
+ℹ [3141/3185] Built SplitResidual (2.0s)
+info: SplitResidual.lean:429:0: 'TuzaSplit.SplitResidual.split_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3142/3185] Built GroupSums (1.5s)
+✔ [3143/3185] Built BiasedCut (2.4s)
+ℹ [3144/3185] Built ResidualGraph (2.5s)
+info: ResidualGraph.lean:169:0: 'TuzaSplit.ResidualGraph.of_vertex_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualGraph.lean:170:0: 'TuzaSplit.ResidualGraph.transfer_price_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3145/3185] Built HalfCut (3.2s)
+info: HalfCut.lean:97:0: 'TuzaSplit.HalfCut.half_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HalfCut.lean:179:0: 'TuzaSplit.HalfCut.half_cut_with_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3146/3185] Built ResidualCount (2.3s)
+info: ResidualCount.lean:209:0: 'TuzaSplit.ResidualCount.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualCount.lean:210:0: 'TuzaSplit.ResidualCount.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualCount.lean:211:0: 'TuzaSplit.ResidualCount.score_bound_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualCount.lean:212:0: 'TuzaSplit.ResidualCount.degree_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3147/3185] Built Movable (2.9s)
+info: Movable.lean:245:0: 'TuzaSplit.Movable.available_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Movable.lean:246:0: 'TuzaSplit.Movable.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Movable.lean:247:0: 'TuzaSplit.Movable.split_of_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3148/3185] Built BalancedCut (2.2s)
+info: BalancedCut.lean:78:0: 'TuzaSplit.HalfCut.balanced_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3149/3185] Built NeighbourScore (2.5s)
+info: NeighbourScore.lean:140:0: 'TuzaSplit.NeighbourScore.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3150/3185] Built Blocks (3.1s)
+info: Blocks.lean:345:0: 'TuzaSplit.Blocks.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Blocks.lean:346:0: 'TuzaSplit.Blocks.locked_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3151/3185] Built MergePairs (2.3s)
+info: MergePairs.lean:147:0: 'TuzaSplit.MergePairs.merge_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3152/3185] Built SaveFull (2.3s)
+✔ [3153/3185] Built SaveFive (2.4s)
+✔ [3154/3185] Built BadFive (1.9s)
+ℹ [3155/3185] Built Imbalance (2.6s)
+info: Imbalance.lean:101:0: 'TuzaSplit.FairSigns.excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Imbalance.lean:102:0: 'TuzaSplit.FairSigns.group_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3156/3185] Built PairFive (3.2s)
+info: PairFive.lean:218:0: 'TuzaSplit.PairFive.pair_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3157/3185] Built Redundant (1.9s)
+info: Redundant.lean:113:0: 'TuzaSplit.Redundant.pair_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Redundant.lean:114:0: 'TuzaSplit.Redundant.pair_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3158/3185] Built Uniform (7.3s)
+info: Uniform.lean:221:0: 'TuzaSplit.Uniform.global_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Uniform.lean:222:0: 'TuzaSplit.Uniform.global_near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Uniform.lean:223:0: 'TuzaSplit.Uniform.budget_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Uniform.lean:224:0: 'TuzaSplit.Uniform.budget_near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Uniform.lean:225:0: 'TuzaSplit.Uniform.cover_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Uniform.lean:226:0: 'TuzaSplit.Uniform.cover_near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Uniform.lean:227:0: 'TuzaSplit.Uniform.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Uniform.lean:228:0: 'TuzaSplit.Uniform.near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Uniform.lean:230:0: 'TuzaSplit.Uniform.two_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3159/3185] Built OwnerFive (2.2s)
+✔ [3160/3185] Built AuditCore (2.4s)
+ℹ [3161/3185] Built Heavy (2.2s)
+info: Heavy.lean:123:0: 'TuzaSplit.Heavy.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Heavy.lean:124:0: 'TuzaSplit.Heavy.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Heavy.lean:125:0: 'TuzaSplit.Heavy.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3162/3185] Built TreeOwner (2.5s)
+info: TreeOwner.lean:204:0: 'TuzaSplit.TreeOwner.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeOwner.lean:205:0: 'TuzaSplit.TreeOwner.owner_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3163/3185] Built Metrics (2.7s)
+info: Metrics.lean:90:0: def TuzaSplit.Metrics.RealCover.{u_1, u_2} : {K : Type u_1} →
+  {I : Type u_2} →
+    [DecidableEq K] → [Fintype K] → [DecidableEq I] → (I → Finset K) → Finset (SplitResidual.Edge K I) → Prop :=
+fun {K} {I} [DecidableEq K] [Fintype K] [DecidableEq I] N C =>
+  SplitResidual.Covers N C ∧ ∀ e ∈ C, AuditCore.realEdge N e
+info: Metrics.lean:91:0: def TuzaSplit.Metrics.tau.{u_1, u_2} : {K : Type u_1} →
+  {I : Type u_2} → [DecidableEq K] → [Fintype K] → [DecidableEq I] → [Fintype I] → (I → Finset K) → ℕ :=
+fun {K} {I} [DecidableEq K] [Fintype K] [DecidableEq I] [Fintype I] N => (Classical.choose ⋯).card
+info: Metrics.lean:92:0: def TuzaSplit.Metrics.nu.{u_1, u_2} : {K : Type u_1} →
+  {I : Type u_2} → [DecidableEq K] → [Fintype K] → [DecidableEq I] → [Fintype I] → (I → Finset K) → ℕ :=
+fun {K} {I} [DecidableEq K] [Fintype K] [DecidableEq I] [Fintype I] N => (Classical.choose ⋯).card
+info: Metrics.lean:93:0: TuzaSplit.Metrics.cover_min_exists.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  ∃ C, Metrics.RealCover N C ∧ ∀ (D : Finset (SplitResidual.Edge K I)), Metrics.RealCover N D → C.card ≤ D.card
+info: Metrics.lean:94:0: 'TuzaSplit.Metrics.cover_min_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metrics.lean:95:0: TuzaSplit.Metrics.packing_max_exists.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] (N : I → Finset K) :
+  ∃ P,
+    SplitResidual.Packing N P ∧
+      ∀ (Q : Finset (Finset (SplitResidual.Edge K I))), SplitResidual.Packing N Q → Q.card ≤ P.card
+info: Metrics.lean:96:0: 'TuzaSplit.Metrics.packing_max_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metrics.lean:97:0: TuzaSplit.Metrics.tau_spec.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  (∃ C, Metrics.RealCover N C ∧ C.card = Metrics.tau N) ∧
+    ∀ (D : Finset (SplitResidual.Edge K I)), Metrics.RealCover N D → Metrics.tau N ≤ D.card
+info: Metrics.lean:98:0: 'TuzaSplit.Metrics.tau_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metrics.lean:99:0: TuzaSplit.Metrics.nu_spec.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  (∃ P, SplitResidual.Packing N P ∧ P.card = Metrics.nu N) ∧
+    ∀ (Q : Finset (Finset (SplitResidual.Edge K I))), SplitResidual.Packing N Q → Q.card ≤ Metrics.nu N
+info: Metrics.lean:100:0: 'TuzaSplit.Metrics.nu_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metrics.lean:101:0: TuzaSplit.Metrics.witness_iff.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  (∃ P C, SplitResidual.Packing N P ∧ SplitResidual.Covers N C ∧ C.card ≤ 2 * P.card) ↔ Metrics.tau N ≤ 2 * Metrics.nu N
+info: Metrics.lean:102:0: 'TuzaSplit.Metrics.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metrics.lean:103:0: TuzaSplit.Metrics.host_le_nu.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : SplitResidual.HostPacking N M) :
+  SplitResidual.total M ≤ Metrics.nu N
+info: Metrics.lean:104:0: 'TuzaSplit.Metrics.host_le_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metrics.lean:105:0: TuzaSplit.Metrics.global_criterion.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : SplitResidual.HostPacking N M)
+  (hm : ∀ (X : I → Finset (Sym2 K)), SplitResidual.HostPacking N X → SplitResidual.total X ≤ SplitResidual.total M)
+  (hn : 2 ≤ Fintype.card K)
+  (good :
+    Uniform.enough (Fintype.card K) (SplitResidual.cliqueEdges \ SplitResidual.bases M).card
+      (Metrics.nu N - SplitResidual.total M)) :
+  Metrics.tau N ≤ 2 * Metrics.nu N
+info: Metrics.lean:106:0: 'TuzaSplit.Metrics.global_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metrics.lean:107:0: TuzaSplit.Metrics.global_near_half.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : SplitResidual.HostPacking N M)
+  (hm : ∀ (X : I → Finset (Sym2 K)), SplitResidual.HostPacking N X → SplitResidual.total X ≤ SplitResidual.total M)
+  (hn : 27 ≤ Fintype.card K)
+  (many : Fintype.card K ^ 2 + 12 * SplitResidual.total M ≤ 12 * Metrics.nu N + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * Metrics.nu N + 3 * Fintype.card K) : Metrics.tau N ≤ 2 * Metrics.nu N
+info: Metrics.lean:108:0: 'TuzaSplit.Metrics.global_near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3164/3185] Built Protected (2.5s)
+info: Protected.lean:232:0: 'TuzaSplit.Protected.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3165/3185] Built Peak (2.8s)
+✔ [3166/3185] Built HostMetric (2.9s)
+ℹ [3167/3185] Built BoundK (3.1s)
+info: BoundK.lean:47:0: TuzaSplit.Metrics.criterion_for_packing.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  {P : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (hp : TuzaSplit.SplitResidual.Packing N P) (le : TuzaSplit.SplitResidual.total M ≤ P.card) (hn : 2 ≤ Fintype.card K)
+  (good :
+    TuzaSplit.Uniform.enough (Fintype.card K)
+      (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card
+      (P.card - TuzaSplit.SplitResidual.total M)) :
+  TuzaSplit.Metrics.tau N ≤ 2 * P.card ∧
+    2 * P.card ≤ 2 * TuzaSplit.Metrics.nu N ∧ TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+info: BoundK.lean:48:0: 'TuzaSplit.Metrics.criterion_for_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundK.lean:49:0: TuzaSplit.Metrics.near_half_for_packing.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  {P : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (hp : TuzaSplit.SplitResidual.Packing N P) (hn : 27 ≤ Fintype.card K)
+  (many : Fintype.card K ^ 2 + 12 * TuzaSplit.SplitResidual.total M ≤ 12 * P.card + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * P.card + 3 * Fintype.card K) :
+  TuzaSplit.Metrics.tau N ≤ 2 * P.card ∧
+    2 * P.card ≤ 2 * TuzaSplit.Metrics.nu N ∧ TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+info: BoundK.lean:50:0: 'TuzaSplit.Metrics.near_half_for_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3168/3185] Built ResidualMetric (2.5s)
+info: ResidualMetric.lean:40:0: 'TuzaSplit.ResidualCount.residual_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualMetric.lean:41:0: 'TuzaSplit.ResidualCount.residual_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualMetric.lean:42:0: 'TuzaSplit.ResidualCount.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3169/3185] Built FourTight (4.5s)
+info: FourTight.lean:217:0: 'TuzaSplit.FourTight.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3170/3185] Built SharpBudget (10s)
+✔ [3171/3185] Built MainFive (3.2s)
+ℹ [3172/3185] Built PowerCalc (3.1s)
+info: PowerCalc.lean:94:0: 'TuzaSplit.PowerCalc.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3173/3185] Built PowerAverage (3.5s)
+ℹ [3174/3185] Built LockPower (2.8s)
+info: LockPower.lean:94:0: 'TuzaSplit.Power.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3175/3185] Built ResidualDensity (6.4s)
+info: ResidualDensity.lean:141:0: 'TuzaSplit.ResidualCount.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualDensity.lean:142:0: 'TuzaSplit.ResidualCount.density_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualDensity.lean:143:0: 'TuzaSplit.ResidualCount.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3176/3185] Built RootThree (3.3s)
+ℹ [3177/3185] Built PowerDensity (4.7s)
+info: PowerDensity.lean:89:0: 'TuzaSplit.Density.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerDensity.lean:90:0: 'TuzaSplit.Density.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerDensity.lean:91:0: 'TuzaSplit.Density.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerDensity.lean:169:0: 'TuzaSplit.Density.degree_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerDensity.lean:170:0: 'TuzaSplit.Density.density_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3178/3185] Built PowerBridge (2.9s)
+info: PowerBridge.lean:93:0: 'TuzaSplit.Density.graph_of_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerBridge.lean:94:0: 'TuzaSplit.Density.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerBridge.lean:95:0: 'TuzaSplit.Density.gap_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerBridge.lean:96:0: 'TuzaSplit.Density.graph_of_scale_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3179/3185] Built ResidualExact (8.3s)
+info: ResidualExact.lean:383:0: 'TuzaSplit.ResidualCount.dense_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualExact.lean:384:0: 'TuzaSplit.ResidualCount.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResidualExact.lean:385:0: 'TuzaSplit.ResidualCount.density_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3180/3185] Built Exposure (2.9s)
+✔ [3181/3185] Built FirstPower (3.4s)
+ℹ [3182/3185] Built ResidualQuarter (6.0s)
+info: ResidualQuarter.lean:166:0: 'TuzaSplit.ResidualCount.density_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3183/3185] Built PowerMain (3.1s)
+✔ [3184/3185] Built Main (2.2s)
+Build completed successfully (3185 jobs).

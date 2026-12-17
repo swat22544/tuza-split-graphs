@@ -1,0 +1,1207 @@
+TuzaSplit.SplitResidual.maximum_exists.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [DecidableEq I]
+  [Fintype K] [Fintype I] (N : I → Finset K) :
+  ∃ M,
+    TuzaSplit.SplitResidual.HostPacking N M ∧
+      ∀ (X : I → Finset (Sym2 K)),
+        TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M
+'TuzaSplit.SplitResidual.maximum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SplitResidual.pure_maximum_exists.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (E : Finset (Sym2 K)) :
+  ∃ Q,
+    TuzaSplit.SplitResidual.PurePacking E Q ∧
+      ∀ (Z : Finset (Finset (Sym2 K))), TuzaSplit.SplitResidual.PurePacking E Z → Z.card ≤ Q.card
+'TuzaSplit.SplitResidual.pure_maximum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SplitResidual.card_bases.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [Fintype I]
+  {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M) :
+  (TuzaSplit.SplitResidual.bases M).card = TuzaSplit.SplitResidual.total M
+'TuzaSplit.SplitResidual.card_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SplitResidual.pack_lift.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [DecidableEq I] [Fintype K]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (Q : Finset (Finset (Sym2 K)))
+  (hQ :
+    ∀ T ∈ Q,
+      TuzaSplit.SplitResidual.IsPureTriangle (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M) T)
+  (hd : (↑Q).PairwiseDisjoint id) :
+  ∃ P, TuzaSplit.SplitResidual.Packing N P ∧ P.card = TuzaSplit.SplitResidual.total M + Q.card
+'TuzaSplit.SplitResidual.pack_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SplitResidual.cover_lift.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [DecidableEq I] [Fintype K]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hmax :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (cut : K → Bool) :
+  ∃ C,
+    TuzaSplit.SplitResidual.Covers N C ∧
+      C.card ≤
+        2 * TuzaSplit.SplitResidual.total M +
+          (TuzaSplit.SplitResidual.internal (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M)
+              cut).card
+'TuzaSplit.SplitResidual.cover_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SplitResidual.host_pack.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [DecidableEq I] [Fintype K]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M) :
+  TuzaSplit.SplitResidual.Packing N (TuzaSplit.SplitResidual.hostPieces M) ∧
+    (TuzaSplit.SplitResidual.hostPieces M).card = TuzaSplit.SplitResidual.total M
+'TuzaSplit.SplitResidual.host_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.arithmetic {n m q r t : ℕ} (hn : 27 ≤ n) (pairs : 2 * q + n = n * n)
+  (bal : 2 * n * (2 * r + t + 1) + m ≤ n * m) (cost : 2 * q + 8 * r + 4 ≤ 4 * m + t * (t + 1))
+  (dense : n * n ≤ 12 * r + 4 * n) (upper : 4 * m ≤ n * (n + 1) + 4 * r) : False
+'TuzaSplit.Uniform.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.two_budgets.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {r : ℕ} (fails : ¬∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + r))
+  (hn : 2 ≤ Fintype.card K) :
+  have t := (TuzaSplit.Movable.available N M).card;
+  have m := (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card;
+  have n := Fintype.card K;
+  2 * n * (2 * r + t + 1) + m ≤ n * m ∧ 2 * n.choose 2 + 8 * r + 4 ≤ 4 * m + t * (t + 1)
+'TuzaSplit.Uniform.two_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.two_covers.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {Q : Finset (Finset (Sym2 K))}
+  (_hq : TuzaSplit.SplitResidual.PurePacking (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M) Q)
+  (fails : ¬∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + Q.card))
+  (hn : 2 ≤ Fintype.card K) :
+  have t := (TuzaSplit.Movable.available N M).card;
+  have m := (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card;
+  have n := Fintype.card K;
+  2 * n * (2 * Q.card + t + 1) + m ≤ n * m ∧ 2 * n.choose 2 + 8 * Q.card + 4 ≤ 4 * m + t * (t + 1)
+'TuzaSplit.Uniform.two_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.budget_criterion.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {r : ℕ} (hn : 2 ≤ Fintype.card K)
+  (good :
+    TuzaSplit.Uniform.enough (Fintype.card K)
+      (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card r) :
+  ∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + r)
+'TuzaSplit.Uniform.budget_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.budget_near_half.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {r : ℕ} (hn : 27 ≤ Fintype.card K) (many : Fintype.card K ^ 2 ≤ 12 * r + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * (TuzaSplit.SplitResidual.total M + r) + 3 * Fintype.card K) :
+  ∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + r)
+'TuzaSplit.Uniform.budget_near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.cover_criterion.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} {Q : Finset (Finset (Sym2 K))}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (_hq : TuzaSplit.SplitResidual.PurePacking (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M) Q)
+  (hn : 2 ≤ Fintype.card K)
+  (good :
+    TuzaSplit.Uniform.enough (Fintype.card K)
+      (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card Q.card) :
+  ∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + Q.card)
+'TuzaSplit.Uniform.cover_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.cover_near_half.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} {Q : Finset (Finset (Sym2 K))}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (_hq : TuzaSplit.SplitResidual.PurePacking (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M) Q)
+  (hn : 27 ≤ Fintype.card K) (many : Fintype.card K ^ 2 ≤ 12 * Q.card + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * (TuzaSplit.SplitResidual.total M + Q.card) + 3 * Fintype.card K) :
+  ∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + Q.card)
+'TuzaSplit.Uniform.cover_near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.criterion.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} {Q : Finset (Finset (Sym2 K))}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (hq : TuzaSplit.SplitResidual.PurePacking (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M) Q)
+  (hn : 2 ≤ Fintype.card K)
+  (good :
+    TuzaSplit.Uniform.enough (Fintype.card K)
+      (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card Q.card) :
+  ∃ P C, TuzaSplit.SplitResidual.Packing N P ∧ TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * P.card
+'TuzaSplit.Uniform.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.near_half.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} {Q : Finset (Finset (Sym2 K))}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (hq : TuzaSplit.SplitResidual.PurePacking (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M) Q)
+  (hn : 27 ≤ Fintype.card K) (many : Fintype.card K ^ 2 ≤ 12 * Q.card + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * (TuzaSplit.SplitResidual.total M + Q.card) + 3 * Fintype.card K) :
+  ∃ P C, TuzaSplit.SplitResidual.Packing N P ∧ TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * P.card
+'TuzaSplit.Uniform.near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.global_criterion.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {P : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))} (hp : TuzaSplit.SplitResidual.Packing N P)
+  (le : TuzaSplit.SplitResidual.total M ≤ P.card) (hn : 2 ≤ Fintype.card K)
+  (good :
+    TuzaSplit.Uniform.enough (Fintype.card K)
+      (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card
+      (P.card - TuzaSplit.SplitResidual.total M)) :
+  ∃ P C, TuzaSplit.SplitResidual.Packing N P ∧ TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * P.card
+'TuzaSplit.Uniform.global_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Uniform.global_near_half.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {P : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))} (hp : TuzaSplit.SplitResidual.Packing N P)
+  (hn : 27 ≤ Fintype.card K)
+  (many : Fintype.card K ^ 2 + 12 * TuzaSplit.SplitResidual.total M ≤ 12 * P.card + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * P.card + 3 * Fintype.card K) :
+  ∃ P C, TuzaSplit.SplitResidual.Packing N P ∧ TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * P.card
+'TuzaSplit.Uniform.global_near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.HalfCut.balanced_cut.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (E : Finset (Sym2 V))
+  (hE : E ⊆ TuzaSplit.SplitResidual.cliqueEdges) (hn : 2 ≤ Fintype.card V) :
+  ∃ c, 2 * Fintype.card V * (TuzaSplit.SplitResidual.internal E c).card ≤ (Fintype.card V - 1) * E.card
+'TuzaSplit.HalfCut.balanced_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.MergePairs.merge_pairs.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (D : Finset (Sym2 K))
+  (hD : D ⊆ TuzaSplit.SplitResidual.cliqueEdges) :
+  ∃ block,
+    ∃ P ⊆ TuzaSplit.SplitResidual.cliqueEdges,
+      (∀ (u v : K), s(u, v) ∈ D → block u = block v) ∧
+        (∀ (u v : K), s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges → block u = block v → s(u, v) ∈ P) ∧
+          2 * P.card ≤ D.card * (D.card + 1)
+'TuzaSplit.MergePairs.merge_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Movable.available_of_free.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {e : Sym2 K} {i : I} (he : TuzaSplit.Movable.freeAt N M i e) : e ∈ TuzaSplit.Movable.available N M
+'TuzaSplit.Movable.available_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Movable.move.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I] [Fintype I]
+  {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M) (i : I) :
+  ∃ X,
+    TuzaSplit.SplitResidual.HostPacking N X ∧
+      TuzaSplit.SplitResidual.bases X = TuzaSplit.SplitResidual.bases M ∧ X i = M i \ TuzaSplit.Movable.available N M
+'TuzaSplit.Movable.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Movable.discount.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hmax :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (cut : K → Bool) (i : I) :
+  ∃ S,
+    S.card ≤ (M i \ TuzaSplit.Movable.available N M).card ∧
+      ∀ e ∈ TuzaSplit.SplitResidual.link N (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M) i,
+        e ∉
+            TuzaSplit.SplitResidual.internal (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M)
+              cut →
+          ∃ v ∈ e.toFinset, v ∈ S
+'TuzaSplit.Movable.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Movable.improved_cover.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hmax :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (cut : K → Bool) :
+  ∃ C,
+    TuzaSplit.SplitResidual.Covers N C ∧
+      C.card + (TuzaSplit.Movable.available N M).card ≤
+        2 * TuzaSplit.SplitResidual.total M +
+          (TuzaSplit.SplitResidual.internal (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M)
+              cut).card
+'TuzaSplit.Movable.improved_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Movable.split_of_discount.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hmax :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {Q : Finset (Finset (Sym2 K))}
+  (hq : TuzaSplit.SplitResidual.PurePacking (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M) Q)
+  (cut : K → Bool)
+  (hb :
+    (TuzaSplit.SplitResidual.internal (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M)
+          cut).card ≤
+      2 * Q.card + (TuzaSplit.Movable.available N M).card) :
+  ∃ P C, TuzaSplit.SplitResidual.Packing N P ∧ TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * P.card
+'TuzaSplit.Movable.split_of_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Blocks.cover.{u_2, u_3, u_4} {K : Type u_2} {I : Type u_3} {B : Type u_4} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] [DecidableEq B] [Fintype B] (N : I → Finset K) (M : I → Finset (Sym2 K)) (block : K → B)
+  (start : K → Bool) (P S : Finset (Sym2 K)) (hp : P ⊆ TuzaSplit.SplitResidual.cliqueEdges)
+  (hs : S ⊆ TuzaSplit.SplitResidual.cliqueEdges) (hS : ∀ (u v : K), s(u, v) ∈ S → block u = block v ∧ start u ≠ start v)
+  (hP :
+    ∀ (u v : K), s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges → block u = block v → start u = start v → s(u, v) ∈ P)
+  (hb : ∀ (i : I), TuzaSplit.Blocks.Budget (N i) block start (M i).card) :
+  ∃ C,
+    TuzaSplit.SplitResidual.Covers N C ∧
+      2 * C.card + S.card ≤ TuzaSplit.SplitResidual.cliqueEdges.card + P.card + 2 * TuzaSplit.SplitResidual.total M
+'TuzaSplit.Blocks.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Blocks.locked_cover.{u_2, u_3, u_4} {K : Type u_2} {I : Type u_3} {B : Type u_4} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] [DecidableEq B] [Fintype B] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (block : K → B) (start : K → Bool) (P S : Finset (Sym2 K)) (hp : P ⊆ TuzaSplit.SplitResidual.cliqueEdges)
+  (hs : S ⊆ TuzaSplit.SplitResidual.cliqueEdges) (hS : ∀ (u v : K), s(u, v) ∈ S → block u = block v ∧ start u ≠ start v)
+  (hP :
+    ∀ (u v : K), s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges → block u = block v → start u = start v → s(u, v) ∈ P)
+  (lock :
+    ∀ (u v : K),
+      s(u, v) ∈ TuzaSplit.Movable.available N M → block u = block v ∧ ∀ (x : K), block x = block u → start x = false) :
+  ∃ C,
+    TuzaSplit.SplitResidual.Covers N C ∧
+      2 * C.card + S.card ≤ TuzaSplit.SplitResidual.cliqueEdges.card + P.card + 2 * TuzaSplit.SplitResidual.total M
+'TuzaSplit.Blocks.locked_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.AuditCore.triangle_real.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  {N : I → Finset K} {T : Finset (TuzaSplit.SplitResidual.Edge K I)} (ht : TuzaSplit.SplitResidual.IsTriangle N T)
+  {e : TuzaSplit.SplitResidual.Edge K I} (he : e ∈ T) : TuzaSplit.AuditCore.realEdge N e
+'TuzaSplit.AuditCore.triangle_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.AuditCore.prune.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  {N : I → Finset K} {C : Finset (TuzaSplit.SplitResidual.Edge K I)} (hc : TuzaSplit.SplitResidual.Covers N C) :
+  ∃ D, TuzaSplit.SplitResidual.Covers N D ∧ (∀ e ∈ D, TuzaSplit.AuditCore.realEdge N e) ∧ D.card ≤ C.card
+'TuzaSplit.AuditCore.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.AuditCore.real_iff.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  (N : I → Finset K) :
+  (∃ P C, TuzaSplit.SplitResidual.Packing N P ∧ TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * P.card) ↔
+    ∃ P C,
+      TuzaSplit.SplitResidual.Packing N P ∧
+        TuzaSplit.SplitResidual.Covers N C ∧ (∀ e ∈ C, TuzaSplit.AuditCore.realEdge N e) ∧ C.card ≤ 2 * P.card
+'TuzaSplit.AuditCore.real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.cover_min_exists.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  ∃ C,
+    TuzaSplit.Metrics.RealCover N C ∧
+      ∀ (D : Finset (TuzaSplit.SplitResidual.Edge K I)), TuzaSplit.Metrics.RealCover N D → C.card ≤ D.card
+'TuzaSplit.Metrics.cover_min_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.packing_max_exists.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] (N : I → Finset K) :
+  ∃ P,
+    TuzaSplit.SplitResidual.Packing N P ∧
+      ∀ (Q : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))), TuzaSplit.SplitResidual.Packing N Q → Q.card ≤ P.card
+'TuzaSplit.Metrics.packing_max_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.tau_spec.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  (∃ C, TuzaSplit.Metrics.RealCover N C ∧ C.card = TuzaSplit.Metrics.tau N) ∧
+    ∀ (D : Finset (TuzaSplit.SplitResidual.Edge K I)),
+      TuzaSplit.Metrics.RealCover N D → TuzaSplit.Metrics.tau N ≤ D.card
+'TuzaSplit.Metrics.tau_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.nu_spec.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  (∃ P, TuzaSplit.SplitResidual.Packing N P ∧ P.card = TuzaSplit.Metrics.nu N) ∧
+    ∀ (Q : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))),
+      TuzaSplit.SplitResidual.Packing N Q → Q.card ≤ TuzaSplit.Metrics.nu N
+'TuzaSplit.Metrics.nu_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.witness_iff.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  (∃ P C, TuzaSplit.SplitResidual.Packing N P ∧ TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * P.card) ↔
+    TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.Metrics.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.host_le_nu.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M) :
+  TuzaSplit.SplitResidual.total M ≤ TuzaSplit.Metrics.nu N
+'TuzaSplit.Metrics.host_le_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.global_criterion.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (hn : 2 ≤ Fintype.card K)
+  (good :
+    TuzaSplit.Uniform.enough (Fintype.card K)
+      (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card
+      (TuzaSplit.Metrics.nu N - TuzaSplit.SplitResidual.total M)) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.Metrics.global_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.global_near_half.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (hn : 27 ≤ Fintype.card K)
+  (many : Fintype.card K ^ 2 + 12 * TuzaSplit.SplitResidual.total M ≤ 12 * TuzaSplit.Metrics.nu N + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * TuzaSplit.Metrics.nu N + 3 * Fintype.card K) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.Metrics.global_near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.criterion_for_packing.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  {P : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (hp : TuzaSplit.SplitResidual.Packing N P) (le : TuzaSplit.SplitResidual.total M ≤ P.card) (hn : 2 ≤ Fintype.card K)
+  (good :
+    TuzaSplit.Uniform.enough (Fintype.card K)
+      (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card
+      (P.card - TuzaSplit.SplitResidual.total M)) :
+  TuzaSplit.Metrics.tau N ≤ 2 * P.card ∧
+    2 * P.card ≤ 2 * TuzaSplit.Metrics.nu N ∧ TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.Metrics.criterion_for_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.near_half_for_packing.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  {P : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (hp : TuzaSplit.SplitResidual.Packing N P) (hn : 27 ≤ Fintype.card K)
+  (many : Fintype.card K ^ 2 + 12 * TuzaSplit.SplitResidual.total M ≤ 12 * P.card + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * P.card + 3 * Fintype.card K) :
+  TuzaSplit.Metrics.tau N ≤ 2 * P.card ∧
+    2 * P.card ≤ 2 * TuzaSplit.Metrics.nu N ∧ TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.Metrics.near_half_for_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SharpArithmetic.controls {n k r x : ℤ} (h : TuzaSplit.SharpArithmetic.Window n k r x) :
+  24 * x ≤ 11 * n + 1 ∧ 3 * TuzaSplit.SharpArithmetic.b n k r ≤ -n * n + 10 * n - 12
+'TuzaSplit.SharpArithmetic.controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SharpArithmetic.fewPairs {n k r x : ℤ} (h : TuzaSplit.SharpArithmetic.Window n k r x) (hn : n ≤ 12) :
+  x - 1 ≤ 4
+'TuzaSplit.SharpArithmetic.fewPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SharpArithmetic.adjusted5 {n k r x : ℤ} (h : TuzaSplit.SharpArithmetic.Window n k r x) :
+  (TuzaSplit.SharpArithmetic.b n k r + x * x - n + 1 - if n ≤ 12 then 2 * (x - 1) else 0) < 0
+'TuzaSplit.SharpArithmetic.adjusted5' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.OwnerFive.requests_le.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {r : ℕ} (fails : ¬∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + r))
+  (hn : 2 ≤ Fintype.card K) :
+  (TuzaSplit.Movable.available N M).card + 1 ≤
+    TuzaSplit.OwnerFive.slack (Fintype.card K)
+      (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card r
+'TuzaSplit.OwnerFive.requests_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.OwnerFive.endpoints.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] {N : I → Finset K}
+  {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M) (i : I) :
+  ((M i).biUnion Sym2.toFinset).card = 2 * (M i).card ∧ (M i).biUnion Sym2.toFinset ⊆ N i
+'TuzaSplit.OwnerFive.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.OwnerFive.free_pairs.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (i : I) : TuzaSplit.MergePairs.pairs (N i \ (M i).biUnion Sym2.toFinset) ⊆ TuzaSplit.Movable.available N M
+'TuzaSplit.OwnerFive.free_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.OwnerFive.owner_square.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {L : ℕ}
+  (capD :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X →
+        TuzaSplit.SplitResidual.bases X = TuzaSplit.SplitResidual.bases M → (TuzaSplit.Movable.available N X).card < L)
+  (i : I) :
+  have z := (N i).card - 2 * (M i).card + 2 * (M i ∩ TuzaSplit.Movable.available N M).card;
+  z * (z - 1) + 2 ≤ 2 * L
+'TuzaSplit.OwnerFive.owner_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.OwnerFive.small_bound.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {L : ℕ}
+  (capD :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X →
+        TuzaSplit.SplitResidual.bases X = TuzaSplit.SplitResidual.bases M → (TuzaSplit.Movable.available N X).card < L)
+  (low : L ≤ 6) (i : I) (hi : (M i ∩ TuzaSplit.Movable.available N M).Nonempty) :
+  (N i).card ≤ 2 * (M i).card + 1 ∧ (M i ∩ TuzaSplit.Movable.available N M).card ≤ 1
+'TuzaSplit.OwnerFive.small_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.OwnerFive.small_owner.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {r : ℕ} (fails : ¬∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + r))
+  (hn : 2 ≤ Fintype.card K)
+  (low :
+    TuzaSplit.OwnerFive.slack (Fintype.card K)
+        (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card r ≤
+      6)
+  (i : I) (hi : (M i ∩ TuzaSplit.Movable.available N M).Nonempty) :
+  (N i).card ≤ 2 * (M i).card + 1 ∧ (M i ∩ TuzaSplit.Movable.available N M).card ≤ 1
+'TuzaSplit.OwnerFive.small_owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.PairFive.pair_five.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (D : Finset (Sym2 K))
+  (hD : D ⊆ TuzaSplit.SplitResidual.cliqueEdges) :
+  ∃ block start P S,
+    P ⊆ TuzaSplit.SplitResidual.cliqueEdges ∧
+      S ⊆ TuzaSplit.SplitResidual.cliqueEdges ∧
+        (∀ (u v : K), s(u, v) ∈ S → block u = block v ∧ start u ≠ start v) ∧
+          (∀ (u v : K),
+              s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges → block u = block v → start u = start v → s(u, v) ∈ P) ∧
+            (∀ (u v : K), s(u, v) ∈ D → block u = block v ∧ ∀ (x : K), block x = block u → start x = false) ∧
+              2 * P.card + Fintype.card K ≤ (D.card + 1) ^ 2 + 1 + 2 * S.card
+'TuzaSplit.PairFive.pair_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SaveFive.anchor_avg.{u_1, u_3} {K : Type u_1} {B : Type u_3} [DecidableEq K] [DecidableEq B] [Fintype B]
+  {X : Finset K} {block : K → B} {start : K → Bool} {m : ℕ} (j : B) (ha : ∀ (x : K), block x = j → start x = false)
+  (E : Finset K) (es : E ⊆ X) (ec : E.card = 2) (eb : ∀ x ∈ E, block x = j) (small : X.card ≤ 2 * m + 1) :
+  2 * ∑ f, (TuzaSplit.Blocks.votes X (TuzaSplit.Blocks.paint block start f) (f j)).card + Fintype.card (B → Bool) ≤
+    Fintype.card (B → Bool) * (2 * m)
+'TuzaSplit.SaveFive.anchor_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SaveFive.owner_avg.{u_1, u_2, u_3} {K : Type u_1} {I : Type u_2} {B : Type u_3} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] [DecidableEq B] [Fintype B] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (block : K → B) (start : K → Bool)
+  (lock :
+    ∀ (u v : K),
+      s(u, v) ∈ TuzaSplit.Movable.available N M → block u = block v ∧ ∀ (x : K), block x = block u → start x = false)
+  (small :
+    ∀ (i : I),
+      (M i ∩ TuzaSplit.Movable.available N M).Nonempty →
+        (N i).card ≤ 2 * (M i).card + 1 ∧ (M i ∩ TuzaSplit.Movable.available N M).card ≤ 1)
+  (i : I) :
+  ∃ a,
+    2 * ∑ f, (TuzaSplit.Blocks.votes (N i) (TuzaSplit.Blocks.paint block start f) (a f)).card +
+        Fintype.card (B → Bool) * (M i ∩ TuzaSplit.Movable.available N M).card ≤
+      Fintype.card (B → Bool) * (2 * (M i).card)
+'TuzaSplit.SaveFive.owner_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SaveFive.saved_cover.{u_1, u_2, u_3} {K : Type u_1} {I : Type u_2} {B : Type u_3} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] [DecidableEq B] [Fintype B] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (block : K → B) (start : K → Bool) (P S : Finset (Sym2 K)) (hp : P ⊆ TuzaSplit.SplitResidual.cliqueEdges)
+  (hs : S ⊆ TuzaSplit.SplitResidual.cliqueEdges) (hS : ∀ (u v : K), s(u, v) ∈ S → block u = block v ∧ start u ≠ start v)
+  (hP :
+    ∀ (u v : K), s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges → block u = block v → start u = start v → s(u, v) ∈ P)
+  (lock :
+    ∀ (u v : K),
+      s(u, v) ∈ TuzaSplit.Movable.available N M → block u = block v ∧ ∀ (x : K), block x = block u → start x = false)
+  (small :
+    ∀ (i : I),
+      (M i ∩ TuzaSplit.Movable.available N M).Nonempty →
+        (N i).card ≤ 2 * (M i).card + 1 ∧ (M i ∩ TuzaSplit.Movable.available N M).card ≤ 1) :
+  ∃ C,
+    TuzaSplit.SplitResidual.Covers N C ∧
+      2 * C.card + S.card + (TuzaSplit.Movable.available N M).card ≤
+        TuzaSplit.SplitResidual.cliqueEdges.card + P.card + 2 * TuzaSplit.SplitResidual.total M
+'TuzaSplit.SaveFive.saved_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SharpBudget.obstruction.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {r : ℕ} (fails : ¬∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + r))
+  (hn : 2 ≤ Fintype.card K) :
+  have n := Fintype.card K;
+  have m := (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card;
+  have x := TuzaSplit.OwnerFive.slack n m r;
+  1 ≤ x ∧ 2 * n.choose 2 + 8 * r + 4 + n + TuzaSplit.SharpBudget.bonus x ≤ 4 * m + x * x + 1
+'TuzaSplit.SharpBudget.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SharpBudget.budget.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {r : ℕ} (hn : 2 ≤ Fintype.card K)
+  (ok :
+    TuzaSplit.SharpBudget.sufficient (Fintype.card K)
+      (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card r) :
+  ∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + r)
+'TuzaSplit.SharpBudget.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SharpBudget.near_implies_sufficient {n m h r : ℕ} (hn : 5 ≤ n) (eq : m + h = n.choose 2)
+  (many : n ^ 2 ≤ 12 * r + 4 * n) (near : n ^ 2 ≤ 4 * (h + r) + 3 * n) : TuzaSplit.SharpBudget.sufficient n m r
+'TuzaSplit.SharpBudget.near_implies_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SharpBudget.near_five.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  {r : ℕ} (hn : 5 ≤ Fintype.card K) (many : Fintype.card K ^ 2 ≤ 12 * r + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * (TuzaSplit.SplitResidual.total M + r) + 3 * Fintype.card K) :
+  ∃ C, TuzaSplit.SplitResidual.Covers N C ∧ C.card ≤ 2 * (TuzaSplit.SplitResidual.total M + r)
+'TuzaSplit.SharpBudget.near_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Redundant.mem_bad.{u_1} {K : Type u_1} [DecidableEq K] {D : Finset (Sym2 K)} {e : Sym2 K} :
+  e ∈ TuzaSplit.Redundant.bad D ↔
+    e ∈ D ∧ ∃ W, W.card = 3 ∧ e ∈ TuzaSplit.MergePairs.pairs W ∧ TuzaSplit.MergePairs.pairs W ⊆ D
+'TuzaSplit.Redundant.mem_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Redundant.bad_subset.{u_1} {K : Type u_1} [DecidableEq K] (D : Finset (Sym2 K)) :
+  TuzaSplit.Redundant.bad D ⊆ D
+'TuzaSplit.Redundant.bad_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Redundant.pair_one.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (D : Finset (Sym2 K))
+  (hD : D ⊆ TuzaSplit.SplitResidual.cliqueEdges) (hb : 1 ≤ (TuzaSplit.Redundant.bad D).card) :
+  ∃ block start P S,
+    P ⊆ TuzaSplit.SplitResidual.cliqueEdges ∧
+      S ⊆ TuzaSplit.SplitResidual.cliqueEdges ∧
+        (∀ (u v : K), s(u, v) ∈ S → block u = block v ∧ start u ≠ start v) ∧
+          (∀ (u v : K),
+              s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges → block u = block v → start u = start v → s(u, v) ∈ P) ∧
+            (∀ (u v : K), s(u, v) ∈ D → block u = block v ∧ ∀ (x : K), block x = block u → start x = false) ∧
+              2 * P.card + Fintype.card K ≤ D.card ^ 2 + 1 + 2 * S.card
+'TuzaSplit.Redundant.pair_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Redundant.pair_two.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (D : Finset (Sym2 K))
+  (hD : D ⊆ TuzaSplit.SplitResidual.cliqueEdges) (hb : 4 ≤ (TuzaSplit.Redundant.bad D).card) :
+  ∃ block start P S,
+    P ⊆ TuzaSplit.SplitResidual.cliqueEdges ∧
+      S ⊆ TuzaSplit.SplitResidual.cliqueEdges ∧
+        (∀ (u v : K), s(u, v) ∈ S → block u = block v ∧ start u ≠ start v) ∧
+          (∀ (u v : K),
+              s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges → block u = block v → start u = start v → s(u, v) ∈ P) ∧
+            (∀ (u v : K), s(u, v) ∈ D → block u = block v ∧ ∀ (x : K), block x = block u → start x = false) ∧
+              2 * P.card + Fintype.card K ≤ (D.card - 1) ^ 2 + 1 + 2 * S.card
+'TuzaSplit.Redundant.pair_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.TreeOwner.maximal.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  ∃ M,
+    TuzaSplit.SplitResidual.HostPacking N M ∧
+      (∀ (X : I → Finset (Sym2 K)),
+          TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M) ∧
+        ∀ (X : I → Finset (Sym2 K)),
+          TuzaSplit.SplitResidual.HostPacking N X →
+            TuzaSplit.SplitResidual.total X = TuzaSplit.SplitResidual.total M →
+              (TuzaSplit.Movable.available N X).card ≤ (TuzaSplit.Movable.available N M).card
+'TuzaSplit.TreeOwner.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.TreeOwner.owner.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (ht :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X →
+        TuzaSplit.SplitResidual.total X = TuzaSplit.SplitResidual.total M →
+          (TuzaSplit.Movable.available N X).card ≤ (TuzaSplit.Movable.available N M).card)
+  (i : I)
+  (hi :
+    (M i ∩ (TuzaSplit.Movable.available N M \ TuzaSplit.Redundant.bad (TuzaSplit.Movable.available N M))).Nonempty) :
+  (N i).card = 2 * (M i).card ∧
+    (M i ∩ (TuzaSplit.Movable.available N M \ TuzaSplit.Redundant.bad (TuzaSplit.Movable.available N M))).card ≤ 1
+'TuzaSplit.TreeOwner.owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.TreeOwner.owner_bad.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (ht :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X →
+        TuzaSplit.SplitResidual.total X = TuzaSplit.SplitResidual.total M →
+          (TuzaSplit.Movable.available N X).card ≤ (TuzaSplit.Movable.available N M).card)
+  (i : I)
+  (hi :
+    (M i ∩ (TuzaSplit.Movable.available N M \ TuzaSplit.Redundant.bad (TuzaSplit.Movable.available N M))).Nonempty) :
+  (N i).card ≤ 2 * (M i).card ∧
+    (M i ∩ (TuzaSplit.Movable.available N M \ TuzaSplit.Redundant.bad (TuzaSplit.Movable.available N M))).card ≤ 1
+'TuzaSplit.TreeOwner.owner_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.SaveFull.saved_cover.{u_1, u_2, u_3} {K : Type u_1} {I : Type u_2} {B : Type u_3} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] [DecidableEq B] [Fintype B] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (block : K → B) (start : K → Bool) (P S : Finset (Sym2 K)) (hp : P ⊆ TuzaSplit.SplitResidual.cliqueEdges)
+  (hs : S ⊆ TuzaSplit.SplitResidual.cliqueEdges) (hS : ∀ (u v : K), s(u, v) ∈ S → block u = block v ∧ start u ≠ start v)
+  (hP :
+    ∀ (u v : K), s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges → block u = block v → start u = start v → s(u, v) ∈ P)
+  (lock :
+    ∀ (u v : K),
+      s(u, v) ∈ TuzaSplit.Movable.available N M → block u = block v ∧ ∀ (x : K), block x = block u → start x = false)
+  (D₀ : Finset (Sym2 K)) (sub : D₀ ⊆ TuzaSplit.Movable.available N M)
+  (small : ∀ (i : I), (M i ∩ D₀).Nonempty → (N i).card ≤ 2 * (M i).card ∧ (M i ∩ D₀).card ≤ 1) :
+  ∃ C,
+    TuzaSplit.SplitResidual.Covers N C ∧
+      2 * C.card + S.card + 2 * D₀.card ≤
+        TuzaSplit.SplitResidual.cliqueEdges.card + P.card + 2 * TuzaSplit.SplitResidual.total M
+'TuzaSplit.SaveFull.saved_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Peak.penalty_eq (t : ℕ) : TuzaSplit.Peak.penalty t + 4 * t = (t + 1) ^ 2
+'TuzaSplit.Peak.penalty_eq' depends on axioms: [propext]
+TuzaSplit.Peak.sparse_owners.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (ht :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X →
+        TuzaSplit.SplitResidual.total X = TuzaSplit.SplitResidual.total M →
+          (TuzaSplit.Movable.available N X).card ≤ (TuzaSplit.Movable.available N M).card)
+  (few : (TuzaSplit.Movable.available N M).card ≤ 5) (i : I) (hi : (M i ∩ TuzaSplit.Movable.available N M).Nonempty) :
+  (N i).card ≤ 2 * (M i).card + 1 ∧ (M i ∩ TuzaSplit.Movable.available N M).card ≤ 1
+'TuzaSplit.Peak.sparse_owners' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Peak.cover_peak.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (ht :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X →
+        TuzaSplit.SplitResidual.total X = TuzaSplit.SplitResidual.total M →
+          (TuzaSplit.Movable.available N X).card ≤ (TuzaSplit.Movable.available N M).card) :
+  ∃ C,
+    TuzaSplit.SplitResidual.Covers N C ∧
+      4 * C.card + Fintype.card K ≤
+        2 * (Fintype.card K).choose 2 + 4 * TuzaSplit.SplitResidual.total M +
+            TuzaSplit.Peak.penalty (TuzaSplit.Movable.available N M).card +
+          1
+'TuzaSplit.Peak.cover_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.FourTight.nu_eq : TuzaSplit.Metrics.nu TuzaSplit.FourTight.N = 2
+'TuzaSplit.FourTight.nu_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.FourTight.tau_eq : TuzaSplit.Metrics.tau TuzaSplit.FourTight.N = 3
+'TuzaSplit.FourTight.tau_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.FourTight.sharpness :
+  ∃ M P,
+    TuzaSplit.SplitResidual.HostPacking TuzaSplit.FourTight.N M ∧
+      (∀ (X : Unit → Finset (Sym2 TuzaSplit.FourTight.V)),
+          TuzaSplit.SplitResidual.HostPacking TuzaSplit.FourTight.N X →
+            TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M) ∧
+        TuzaSplit.SplitResidual.Packing TuzaSplit.FourTight.N P ∧
+          TuzaSplit.SplitResidual.total M = 1 ∧
+            P.card = 1 ∧
+              TuzaSplit.SplitResidual.total M ≤ P.card ∧
+                Fintype.card (Fin 4) ^ 2 + 12 * TuzaSplit.SplitResidual.total M ≤
+                    12 * P.card + 4 * Fintype.card (Fin 4) ∧
+                  Fintype.card (Fin 4) ^ 2 ≤ 4 * P.card + 3 * Fintype.card (Fin 4) ∧
+                    2 * P.card < TuzaSplit.Metrics.tau TuzaSplit.FourTight.N ∧
+                      TuzaSplit.Metrics.tau TuzaSplit.FourTight.N = 3 ∧ TuzaSplit.Metrics.nu TuzaSplit.FourTight.N = 2
+'TuzaSplit.FourTight.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.hostNumber_spec.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) :
+  ∃ M,
+    TuzaSplit.SplitResidual.HostPacking N M ∧
+      (∀ (X : I → Finset (Sym2 K)),
+          TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M) ∧
+        TuzaSplit.SplitResidual.total M = TuzaSplit.Metrics.hostNumber N
+'TuzaSplit.Metrics.hostNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.exterior_iff.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {P : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))} :
+  TuzaSplit.Metrics.ExteriorPacking N P ↔
+    ∃ M,
+      TuzaSplit.SplitResidual.HostPacking N M ∧
+        TuzaSplit.SplitResidual.hostPieces M = P ∧ TuzaSplit.SplitResidual.total M = P.card
+'TuzaSplit.Metrics.exterior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.hostNumber_exterior_spec.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] (N : I → Finset K) :
+  (∃ P, TuzaSplit.Metrics.ExteriorPacking N P ∧ P.card = TuzaSplit.Metrics.hostNumber N) ∧
+    ∀ (Q : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))),
+      TuzaSplit.Metrics.ExteriorPacking N Q → Q.card ≤ TuzaSplit.Metrics.hostNumber N
+'TuzaSplit.Metrics.hostNumber_exterior_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.cover_bound.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {C : Finset (TuzaSplit.SplitResidual.Edge K I)}
+  (hc : TuzaSplit.SplitResidual.Covers N C) : TuzaSplit.Metrics.tau N ≤ C.card
+'TuzaSplit.Metrics.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.host_eq.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M) :
+  TuzaSplit.SplitResidual.total M = TuzaSplit.Metrics.hostNumber N
+'TuzaSplit.Metrics.host_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.budget_five.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) {k : ℕ} (hn : 5 ≤ Fintype.card K)
+  (many : Fintype.card K ^ 2 + 12 * TuzaSplit.Metrics.hostNumber N ≤ 12 * k + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * k + 3 * Fintype.card K) : TuzaSplit.Metrics.tau N ≤ 2 * k
+'TuzaSplit.Metrics.budget_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.five_for_packing.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {P : Finset (Finset (TuzaSplit.SplitResidual.Edge K I))}
+  (hp : TuzaSplit.SplitResidual.Packing N P) (hn : 5 ≤ Fintype.card K)
+  (many : Fintype.card K ^ 2 + 12 * TuzaSplit.Metrics.hostNumber N ≤ 12 * P.card + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * P.card + 3 * Fintype.card K) :
+  TuzaSplit.Metrics.tau N ≤ 2 * P.card ∧
+    2 * P.card ≤ 2 * TuzaSplit.Metrics.nu N ∧ TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.Metrics.five_for_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.five_for_nu.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) (hn : 5 ≤ Fintype.card K)
+  (many : Fintype.card K ^ 2 + 12 * TuzaSplit.Metrics.hostNumber N ≤ 12 * TuzaSplit.Metrics.nu N + 4 * Fintype.card K)
+  (near : Fintype.card K ^ 2 ≤ 4 * TuzaSplit.Metrics.nu N + 3 * Fintype.card K) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.Metrics.five_for_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.four_fails :
+  ∃ P,
+    TuzaSplit.SplitResidual.Packing TuzaSplit.FourTight.N P ∧
+      TuzaSplit.Metrics.hostNumber TuzaSplit.FourTight.N = 1 ∧
+        P.card = 1 ∧
+          4 ^ 2 + 12 * TuzaSplit.Metrics.hostNumber TuzaSplit.FourTight.N ≤ 12 * P.card + 4 * 4 ∧
+            4 ^ 2 ≤ 4 * P.card + 3 * 4 ∧
+              2 * P.card < TuzaSplit.Metrics.tau TuzaSplit.FourTight.N ∧
+                TuzaSplit.Metrics.tau TuzaSplit.FourTight.N = 3 ∧ TuzaSplit.Metrics.nu TuzaSplit.FourTight.N = 2
+'TuzaSplit.Metrics.four_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.peak_bounds.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) (hn : 2 ≤ Fintype.card K) :
+  have n := Fintype.card K;
+  have q := n.choose 2;
+  have h := TuzaSplit.Metrics.hostNumber N;
+  ∃ t,
+    TuzaSplit.Metrics.tau N + t ≤ 2 * h + (n - 1) * (q - h) / (2 * n) ∧
+      4 * TuzaSplit.Metrics.tau N + n ≤ 2 * q + 4 * h + TuzaSplit.Peak.penalty t + 1
+'TuzaSplit.Metrics.peak_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Metrics.peak_test.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) {k : ℕ} (hn : 2 ≤ Fintype.card K) (le : TuzaSplit.Metrics.hostNumber N ≤ k)
+  (test :
+    have n := Fintype.card K;
+    have q := n.choose 2;
+    have m := q - TuzaSplit.Metrics.hostNumber N;
+    have r := k - TuzaSplit.Metrics.hostNumber N;
+    have x := TuzaSplit.OwnerFive.slack n m r;
+    x = 0 ∨ 4 * m + max 1 ((x - 2) ^ 2) + 1 < 2 * q + 8 * r + 4 + n) :
+  TuzaSplit.Metrics.tau N ≤ 2 * k
+'TuzaSplit.Metrics.peak_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.BiasedCut.prod_mk.{u_1} {K : Type u_1} (f : K → ℝ) (u v : K) : TuzaSplit.BiasedCut.prod f s(u, v) = f u * f v
+'TuzaSplit.BiasedCut.prod_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.BiasedCut.cut_identity.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (E : Finset (Sym2 K)) (c : K → Bool) :
+  2 * ↑(TuzaSplit.SplitResidual.internal E c).card =
+    ↑E.card + ∑ e ∈ E, TuzaSplit.BiasedCut.prod (fun u => if c u = true then 1 else -1) e
+'TuzaSplit.BiasedCut.cut_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.BiasedCut.biased_cut.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (E : Finset (Sym2 K))
+  (sub : E ⊆ TuzaSplit.SplitResidual.cliqueEdges) (f : K → ℝ) (hf : ∀ (u : K), |f u| ≤ 1) :
+  ∃ c, 2 * ↑(TuzaSplit.SplitResidual.internal E c).card ≤ ↑E.card + ∑ e ∈ E, TuzaSplit.BiasedCut.prod f e
+'TuzaSplit.BiasedCut.biased_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.cross_pair.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (J : Finset (Sym2 K)) (cut : K → Bool) :
+  ∃ R V,
+    TuzaSplit.Power.matching J R ∧
+      (∀ (u v : K), s(u, v) ∈ R → cut u ≠ cut v) ∧
+        V.card ≤ R.card ∧ ∀ (u v : K), s(u, v) ∈ J → cut u ≠ cut v → u ∈ V ∨ v ∈ V
+'TuzaSplit.Power.cross_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.local_bound_from_groups.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K]
+  (hg : TuzaSplit.Power.Grouping K) (U : Finset K) (J M D : Finset (Sym2 K)) (sub : J ⊆ TuzaSplit.MergePairs.pairs U)
+  (ok : TuzaSplit.Power.matching J M)
+  (peak :
+    ∀ (Q : Finset (Sym2 K)),
+      TuzaSplit.Power.matching J Q →
+        Q.card ≤ M.card ∧ (Q.card = M.card → TuzaSplit.MergePairs.pairs (U \ Q.biUnion Sym2.toFinset) ⊆ D)) :
+  ∃ d V T,
+    0 ≤ d ∧
+      (TuzaSplit.Power.avg fun c => ↑(V c).card) + d ≤ ↑M.card ∧
+        (∀ (c : K → Bool) (u v : K), s(u, v) ∈ J → c u ≠ c v → u ∈ V c ∨ v ∈ V c) ∧
+          ↑T.card ≤ ↑M.card + 441 * d ^ 2 ∧ TuzaSplit.MergePairs.pairs (U \ T) ⊆ D
+'TuzaSplit.Power.local_bound_from_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.FairSigns.expected_excess.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (w : Finset V) (hw : 2 ≤ w.card) :
+  2 / 7 * √↑w.card ≤ (∑ c, TuzaSplit.FairSigns.excess w c) / ↑(Fintype.card (V → Bool))
+'TuzaSplit.FairSigns.expected_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.request_gap.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M) :
+  ↑(TuzaSplit.Movable.available N M).card ≤ TuzaSplit.Density.gap N
+'TuzaSplit.Power.request_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.first_and_local.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hg : TuzaSplit.Power.Grouping K)
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (ht :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X →
+        TuzaSplit.SplitResidual.total X = TuzaSplit.SplitResidual.total M →
+          (TuzaSplit.Movable.available N X).card ≤ (TuzaSplit.Movable.available N M).card) :
+  ∃ l d,
+    (∀ (i : I), 0 ≤ l i) ∧
+      (∀ (i : I), 0 ≤ d i) ∧
+        ∑ i, l i ≤ 2 * TuzaSplit.Density.gap N ∧
+          ∑ i, d i ≤ 3 * TuzaSplit.Density.gap N ∧
+            ∀ (i : I),
+              ∃ T,
+                ↑T.card ≤ ↑(M i).card + (l i + 441 * d i ^ 2) ∧
+                  ∀ u ∈ N i, ∀ v ∈ N i, u ≠ v → s(u, v) ∉ TuzaSplit.Movable.available N M → u ∈ T ∨ v ∈ T
+'TuzaSplit.Power.first_and_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.FairSigns.group_root_bound.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (W : Finset (Finset V))
+  (d : (V → Bool) → ℝ) (hw : ∀ w ∈ W, 2 ≤ w.card)
+  (hs : ∀ (c : V → Bool), ∑ w ∈ W, TuzaSplit.FairSigns.excess w c ≤ 6 * d c) :
+  ∑ w ∈ W, √↑w.card ≤ 21 * ((∑ c, d c) / ↑(Fintype.card (V → Bool)))
+'TuzaSplit.FairSigns.group_root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.FairSigns.group_bound.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (W : Finset (Finset V))
+  (d : (V → Bool) → ℝ) (hw : ∀ w ∈ W, 2 ≤ w.card)
+  (hs : ∀ (c : V → Bool), ∑ w ∈ W, TuzaSplit.FairSigns.excess w c ≤ 6 * d c) :
+  ∑ w ∈ W, ↑w.card ≤ 441 * ((∑ c, d c) / ↑(Fintype.card (V → Bool))) ^ 2
+'TuzaSplit.FairSigns.group_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.HallSurplus.mem_blocks.{u_1, u_2} {A : Type u_1} {B : Type u_2} [DecidableEq B] (r : A → Finset B) [Fintype A]
+  {Z : Finset A} :
+  Z ∈ TuzaSplit.HallSurplus.blocks r ↔
+    TuzaSplit.HallSurplus.tight r Z ∧ ∀ (Y : Finset A), TuzaSplit.HallSurplus.tight r Y → Z ⊆ Y → Y ⊆ Z
+'TuzaSplit.HallSurplus.mem_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.HallSurplus.exists_block.{u_1, u_2} {A : Type u_1} {B : Type u_2} [DecidableEq B] (r : A → Finset B)
+  [Fintype A] {Z : Finset A} (hz : TuzaSplit.HallSurplus.tight r Z) : ∃ Y ∈ TuzaSplit.HallSurplus.blocks r, Z ⊆ Y
+'TuzaSplit.HallSurplus.exists_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.HallSurplus.separated.{u_1, u_2} {A : Type u_1} {B : Type u_2} [DecidableEq B] (r : A → Finset B) [Fintype A]
+  [DecidableEq A] (h : TuzaSplit.HallSurplus.positive r) {Z Y : Finset A} (hZ : Z ∈ TuzaSplit.HallSurplus.blocks r)
+  (hY : Y ∈ TuzaSplit.HallSurplus.blocks r) (hne : Z ≠ Y) : Disjoint Z Y ∧ Disjoint (Z.biUnion r) (Y.biUnion r)
+'TuzaSplit.HallSurplus.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.HallSurplus.avoid.{u_1, u_2} {A : Type u_1} {B : Type u_2} [DecidableEq B] (r : A → Finset B) [Fintype A]
+  (h : TuzaSplit.HallSurplus.positive r) (D : Finset B) (hD : D.card ≤ 2)
+  (hfree : ∀ Z ∈ TuzaSplit.HallSurplus.blocks r, Disjoint D (Z.biUnion r)) :
+  ∃ f, Function.Injective f ∧ ∀ (a : A), f a ∈ r a ∧ f a ∉ D
+'TuzaSplit.HallSurplus.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.HallSurplus.avoid_pair.{u_1, u_2} {A : Type u_1} {B : Type u_2} [DecidableEq B] (r : A → Finset B) [Fintype A]
+  (h : TuzaSplit.HallSurplus.positive r) (x y : B) (hx : ∀ Z ∈ TuzaSplit.HallSurplus.blocks r, x ∉ Z.biUnion r)
+  (hy : ∀ Z ∈ TuzaSplit.HallSurplus.blocks r, y ∉ Z.biUnion r) :
+  ∃ f, Function.Injective f ∧ ∀ (a : A), f a ∈ r a ∧ f a ≠ x ∧ f a ≠ y
+'TuzaSplit.HallSurplus.avoid_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Heavy.degree_sum.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (D : Finset (Sym2 K))
+  (hd : D ⊆ TuzaSplit.SplitResidual.cliqueEdges) : ∑ x, (TuzaSplit.Heavy.incident D x).card = 2 * D.card
+'TuzaSplit.Heavy.degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Heavy.size.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (D : Finset (Sym2 K)) (L : ℕ)
+  (hd : D ⊆ TuzaSplit.SplitResidual.cliqueEdges) : (TuzaSplit.Heavy.high D L).card * L ≤ 2 * D.card
+'TuzaSplit.Heavy.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Heavy.clique_high.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] {D : Finset (Sym2 K)} {L : ℕ}
+  {U : Finset K} (sub : TuzaSplit.MergePairs.pairs U ⊆ D) (large : L < U.card) : U ⊆ TuzaSplit.Heavy.high D L
+'TuzaSplit.Heavy.clique_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Heavy.anchor.{u_1, u_2} {K : Type u_1} [DecidableEq K] [Fintype K] {I : Type u_2} [DecidableEq I] [Fintype I]
+  {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (L : ℕ) (i : I) :
+  TuzaSplit.Blocks.Budget (N i) (TuzaSplit.Heavy.block (TuzaSplit.Movable.available N M) L) (fun x => false)
+    ((M i).card + L / 2)
+'TuzaSplit.Heavy.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Heavy.pairs_subset.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (U : Finset K) :
+  TuzaSplit.MergePairs.pairs U ⊆ TuzaSplit.SplitResidual.cliqueEdges
+'TuzaSplit.Heavy.pairs_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Heavy.fixed.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (D : Finset (Sym2 K)) (L : ℕ) (u v : K) :
+  s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges →
+    TuzaSplit.Heavy.block D L u = TuzaSplit.Heavy.block D L v →
+      s(u, v) ∈ TuzaSplit.MergePairs.pairs (TuzaSplit.Heavy.high D L)
+'TuzaSplit.Heavy.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.FairSigns.excess_bound.{u_1} {K : Type u_1} [DecidableEq K] {Q : Finset (Sym2 K)} {c : K → Bool}
+  (w : Finset K) (hd : (↑Q).PairwiseDisjoint Sym2.toFinset) (hc : ∀ (u v : K), s(u, v) ∈ Q → c u ≠ c v) :
+  TuzaSplit.FairSigns.excess w c ≤ ↑w.card - ↑(w.card % 2) - 2 * ↑(Q ∩ TuzaSplit.MergePairs.pairs w).card
+'TuzaSplit.FairSigns.excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.FairSigns.group_excess.{u_1} {K : Type u_1} [DecidableEq K] {Q : Finset (Sym2 K)} {c : K → Bool}
+  (W : Finset (Finset K)) (hd : (↑Q).PairwiseDisjoint Sym2.toFinset) (hc : ∀ (u v : K), s(u, v) ∈ Q → c u ≠ c v) {p : ℕ}
+  (hp : Q.card ≤ p) (bound : ∑ w ∈ W, (w.card / 2 - (Q ∩ TuzaSplit.MergePairs.pairs w).card) ≤ 3 * (p - Q.card)) :
+  ∑ w ∈ W, TuzaSplit.FairSigns.excess w c ≤ 6 * (↑p - ↑Q.card)
+'TuzaSplit.FairSigns.group_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.second.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I] [Fintype I]
+  {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (L : ℕ) (hl : 0 < L) (cost : I → ℝ)
+  (hcost :
+    ∀ (i : I),
+      ∃ V,
+        ↑V.card ≤ ↑(M i).card + cost i ∧
+          ∀ u ∈ N i, ∀ v ∈ N i, u ≠ v → s(u, v) ∉ TuzaSplit.Movable.available N M → u ∈ V ∨ v ∈ V) :
+  ↑(TuzaSplit.Metrics.tau N) ≤
+    ↑((Fintype.card K).choose 2) / 2 + ↑(TuzaSplit.SplitResidual.total M) + ↑(TuzaSplit.Movable.available N M).card +
+        ↑(TuzaSplit.Movable.available N M).card ^ 2 / ↑L ^ 2 +
+      ∑ i, min (↑L / 2) (cost i)
+'TuzaSplit.Power.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.NeighbourScore.edgeProduct_mk.{u_1} {V : Type u_1} (f : V → ℝ) (u w : V) :
+  TuzaSplit.NeighbourScore.edgeProduct f s(u, w) = f u * f w
+'TuzaSplit.NeighbourScore.edgeProduct_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.NeighbourScore.flags_eq.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] :
+  ∑ e ∈ G.edgeFinset, {T ∈ G.cliqueFinset 3 | e ∈ TuzaSplit.ResidualGraph.triangleEdges T}.card =
+    3 * (G.cliqueFinset 3).card
+'TuzaSplit.NeighbourScore.flags_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.NeighbourScore.common_count.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] {b c : V} (hbc : G.Adj b c) :
+  (G.neighborFinset b ∩ G.neighborFinset c).card =
+    {T ∈ G.cliqueFinset 3 | s(b, c) ∈ TuzaSplit.ResidualGraph.triangleEdges T}.card
+'TuzaSplit.NeighbourScore.common_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.NeighbourScore.identity.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] (a : ℝ) :
+  ∑ v, ∑ e ∈ G.edgeFinset, TuzaSplit.NeighbourScore.edgeProduct (TuzaSplit.NeighbourScore.weight G a v) e =
+    ↑(Fintype.card V) * ↑G.edgeFinset.card - a * ↑(TuzaSplit.ResidualCount.score G) +
+      3 * a ^ 2 * ↑(G.cliqueFinset 3).card
+'TuzaSplit.NeighbourScore.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.assemble.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) (E : Finset (Sym2 K)) (c : K → Bool) (W : I → Finset K)
+  (hw : ∀ (i : I), TuzaSplit.Power.hits N E i c (W i)) :
+  TuzaSplit.Metrics.tau N ≤
+    E.card + (TuzaSplit.SplitResidual.internal (TuzaSplit.SplitResidual.cliqueEdges \ E) c).card + ∑ i, (W i).card
+'TuzaSplit.Power.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.avg_cover.{u_1, u_2, u_3} {K : Type u_1} {I : Type u_2} {B : Type u_3} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] [DecidableEq B] [Fintype B] (N : I → Finset K) (E : Finset (Sym2 K))
+  (c : (B → Bool) → K → Bool) (W : I → (B → Bool) → Finset K)
+  (hw : ∀ (i : I) (f : B → Bool), TuzaSplit.Power.hits N E i (c f) (W i f)) :
+  ↑(TuzaSplit.Metrics.tau N) ≤
+    (↑E.card +
+        TuzaSplit.Power.avg fun f =>
+          ↑(TuzaSplit.SplitResidual.internal (TuzaSplit.SplitResidual.cliqueEdges \ E) (c f)).card) +
+      ∑ i, TuzaSplit.Power.avg fun f => ↑(W i f).card
+'TuzaSplit.Power.avg_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.plain_avg.{u_4} {V : Type u_4} [DecidableEq V] [Fintype V] (E : Finset (Sym2 V))
+  (hE : E ⊆ TuzaSplit.SplitResidual.cliqueEdges) :
+  (2 * TuzaSplit.Power.avg fun f => ↑(TuzaSplit.SplitResidual.internal E f).card) ≤ ↑E.card
+'TuzaSplit.Power.plain_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.mono_avg.{u_1, u_3} {K : Type u_1} {B : Type u_3} [DecidableEq K] [Fintype K] [DecidableEq B]
+  [Fintype B] (D : Finset (Sym2 K)) (c : (B → Bool) → K → Bool) :
+  (TuzaSplit.Power.avg fun f =>
+      ↑(TuzaSplit.SplitResidual.internal (TuzaSplit.SplitResidual.cliqueEdges \ D) (c f)).card) ≤
+    TuzaSplit.Power.avg fun f => ↑(TuzaSplit.SplitResidual.internal TuzaSplit.SplitResidual.cliqueEdges (c f)).card
+'TuzaSplit.Power.mono_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.locked_cost.{u_1, u_3} {K : Type u_1} {B : Type u_3} [DecidableEq K] [Fintype K] [DecidableEq B]
+  [Fintype B] (f : K → B) (P : Finset (Sym2 K)) (hp : P ⊆ TuzaSplit.SplitResidual.cliqueEdges)
+  (hf : ∀ (u v : K), s(u, v) ∈ TuzaSplit.SplitResidual.cliqueEdges → f u = f v → s(u, v) ∈ P) :
+  (2 *
+      TuzaSplit.Power.avg fun b =>
+        ↑(TuzaSplit.SplitResidual.internal TuzaSplit.SplitResidual.cliqueEdges
+              (TuzaSplit.Blocks.paint f (fun x => false) b)).card) ≤
+    ↑((Fintype.card K).choose 2) + ↑P.card
+'TuzaSplit.Power.locked_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Density.graph_of_scale.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) (hy : 0 ≤ TuzaSplit.Density.gap N)
+  (hw : TuzaSplit.Density.gap N < 1 → ↑(TuzaSplit.Metrics.hostNumber N) ≤ 2 * TuzaSplit.Density.gap N)
+  (hs :
+    ∀ (L : ℕ),
+      0 < L →
+        ↑(TuzaSplit.Metrics.hostNumber N) / 2 ≤
+          4 * TuzaSplit.Density.gap N + TuzaSplit.Density.gap N ^ 2 / ↑L ^ 2 + 45 * √↑L * TuzaSplit.Density.gap N) :
+  TuzaSplit.Density.graph_power N
+'TuzaSplit.Density.graph_of_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Density.gap_nonneg.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) : 0 ≤ TuzaSplit.Density.gap N
+'TuzaSplit.Density.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Density.gap_small.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) (hy : TuzaSplit.Density.gap N < 1) :
+  ↑(TuzaSplit.Metrics.hostNumber N) ≤ 2 * TuzaSplit.Density.gap N
+'TuzaSplit.Density.gap_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Density.graph_of_scale_only.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] (N : I → Finset K)
+  (hs :
+    ∀ (L : ℕ),
+      0 < L →
+        ↑(TuzaSplit.Metrics.hostNumber N) / 2 ≤
+          4 * TuzaSplit.Density.gap N + TuzaSplit.Density.gap N ^ 2 / ↑L ^ 2 + 45 * √↑L * TuzaSplit.Density.gap N) :
+  TuzaSplit.Density.graph_power N
+'TuzaSplit.Density.graph_of_scale_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.PowerCalc.bound (h y : ℝ) (hy : 0 ≤ y) (hw : y < 1 → h ≤ 2 * y ∧ (h = 0 ∨ 1 ≤ h))
+  (all : ∀ (L : ℕ), 0 < L → h / 2 ≤ 4 * y + y ^ 2 / ↑L ^ 2 + 45 * √↑L * y) : 64 * h ^ 5 ≤ 108 ^ 5 * (2 * y) ^ 6
+'TuzaSplit.PowerCalc.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Density.scale {h y z w : ℤ} (saving : TuzaSplit.Density.power h y) (hw : 0 < w)
+  (certificate : z ≤ 0 ∨ 108 ^ 5 * z ^ 6 ≤ w ^ 6 * h ^ 5) : 2 * z ≤ w * y
+'TuzaSplit.Density.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Density.degree {n q h m S k c : ℤ} (hn : 0 < n) (eq : m + h = q) (packing : S - n * m ≤ 3 * n * (k - h))
+  (saving : TuzaSplit.Density.power h (q + 3 * h - 2 * c))
+  (test : 7 * n * m - 4 * S - 6 * n < 0 ∨ 108 ^ 5 * (7 * n * m - 4 * S - 6 * n) ^ 6 < (6 * n) ^ 6 * h ^ 5) : c ≤ 2 * k
+'TuzaSplit.Density.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Density.density {n q h m S k c : ℤ} (hn : 0 < n) (hm : 0 ≤ m) (eq : m + h = q) (qq : 2 * q = n * (n - 1))
+  (cauchy : 4 * m * m ≤ n * S) (packing : S - n * m ≤ 3 * n * (k - h))
+  (saving : TuzaSplit.Density.power h (q + 3 * h - 2 * c))
+  (test : 7 * (16 * h + 8 * n - n * n) - 96 ≤ 0 ∨ 108 ^ 5 * (7 * (16 * h + 8 * n - n * n) - 96) ^ 6 ≤ 96 ^ 6 * h ^ 5) :
+  c ≤ 2 * k
+'TuzaSplit.Density.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Density.degree_graph.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hh : TuzaSplit.SplitResidual.total M = TuzaSplit.Metrics.hostNumber N) (saving : TuzaSplit.Density.graph_power N)
+  (test :
+    have n := ↑(Fintype.card K);
+    have h := ↑(TuzaSplit.Metrics.hostNumber N);
+    have m := ↑(TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card;
+    have S :=
+      ↑(TuzaSplit.ResidualCount.score
+          (TuzaSplit.ResidualGraph.graph (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M)));
+    7 * n * m - 4 * S - 6 * n < 0 ∨ 108 ^ 5 * (7 * n * m - 4 * S - 6 * n) ^ 6 < (6 * n) ^ 6 * h ^ 5) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.Density.degree_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Density.density_graph.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) (saving : TuzaSplit.Density.graph_power N)
+  (test :
+    have n := ↑(Fintype.card K);
+    have h := ↑(TuzaSplit.Metrics.hostNumber N);
+    7 * (16 * h + 8 * n - n * n) - 96 ≤ 0 ∨ 108 ^ 5 * (7 * (16 * h + 8 * n - n * n) - 96) ^ 6 ≤ 96 ^ 6 * h ^ 5) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.Density.density_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.grouping_of_structural.{u_1} {K : Type u_1} [DecidableEq K] (h : TuzaSplit.Power.Deterministic K) :
+  TuzaSplit.Power.Grouping K
+'TuzaSplit.Power.grouping_of_structural' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.all_scales.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (hg : TuzaSplit.Power.Grouping K) (N : I → Finset K) (L : ℕ) (hL : 0 < L) :
+  ↑(TuzaSplit.Metrics.hostNumber N) / 2 ≤
+    4 * TuzaSplit.Density.gap N + TuzaSplit.Density.gap N ^ 2 / ↑L ^ 2 + 45 * √↑L * TuzaSplit.Density.gap N
+'TuzaSplit.Power.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Power.from_deterministic.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (h : TuzaSplit.Power.Deterministic K) (N : I → Finset K) : TuzaSplit.Density.graph_power N
+'TuzaSplit.Power.from_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Protected.assignment.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [Fintype I]
+  (N : I → Finset K) (M : I → Finset (Sym2 K)) :
+  ∃ L,
+    (∀ (i : I), L i ⊆ N i \ (M i).biUnion Sym2.toFinset) ∧
+      ∑ i, (L i).card ≤ 2 * (TuzaSplit.Movable.available N M).card ∧
+        ∀ e ∈ TuzaSplit.Movable.available N M, ∃ i, e.toFinset ⊆ L i
+'TuzaSplit.Protected.assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Protected.replace_host.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} {L : I → Finset K}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M) {i : I} {Q : Finset (Sym2 K)}
+  (hQ : Q ⊆ TuzaSplit.Protected.graph N M L i) (hd : (↑Q).PairwiseDisjoint Sym2.toFinset) :
+  TuzaSplit.SplitResidual.HostPacking N (Function.update M i Q) ∧
+    TuzaSplit.SplitResidual.total (Function.update M i Q) + (M i).card = TuzaSplit.SplitResidual.total M + Q.card
+'TuzaSplit.Protected.replace_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Protected.graph_contains.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [Fintype I]
+  {N : I → Finset K} {M : I → Finset (Sym2 K)} {L : I → Finset K} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hL : ∀ (j : I), L j ⊆ N j \ (M j).biUnion Sym2.toFinset) (i : I) : M i ⊆ TuzaSplit.Protected.graph N M L i
+'TuzaSplit.Protected.graph_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Protected.preserve.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [Fintype I]
+  {N : I → Finset K} {M : I → Finset (Sym2 K)} {L : I → Finset K} {X : I → Finset (Sym2 K)}
+  (hX : TuzaSplit.SplitResidual.HostPacking N X)
+  (hx :
+    ∀ (Y : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N Y → TuzaSplit.SplitResidual.total Y ≤ TuzaSplit.SplitResidual.total X)
+  (hL : ∀ (j : I), L j ⊆ N j \ (X j).biUnion Sym2.toFinset)
+  (witness : ∀ e ∈ TuzaSplit.Movable.available N M, ∃ j, e.toFinset ⊆ L j) :
+  TuzaSplit.Movable.available N M ⊆ TuzaSplit.Movable.available N X
+'TuzaSplit.Protected.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.Protected.protect.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X → TuzaSplit.SplitResidual.total X ≤ TuzaSplit.SplitResidual.total M)
+  (ht :
+    ∀ (X : I → Finset (Sym2 K)),
+      TuzaSplit.SplitResidual.HostPacking N X →
+        TuzaSplit.SplitResidual.total X = TuzaSplit.SplitResidual.total M →
+          (TuzaSplit.Movable.available N X).card ≤ (TuzaSplit.Movable.available N M).card) :
+  ∃ L,
+    (∀ (i : I), L i ⊆ N i \ (M i).biUnion Sym2.toFinset) ∧
+      ∑ i, (L i).card ≤ 2 * (TuzaSplit.Movable.available N M).card ∧
+        ∀ (i : I),
+          M i ⊆ TuzaSplit.Protected.graph N M L i ∧
+            (↑(M i)).PairwiseDisjoint Sym2.toFinset ∧
+              ∀ Q ⊆ TuzaSplit.Protected.graph N M L i,
+                (↑Q).PairwiseDisjoint Sym2.toFinset →
+                  Q.card ≤ (M i).card ∧
+                    (Q.card = (M i).card →
+                      TuzaSplit.MergePairs.pairs ((N i \ L i) \ Q.biUnion Sym2.toFinset) ⊆
+                        TuzaSplit.Movable.available N M)
+'TuzaSplit.Protected.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.cyclic.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {E : Finset (Sym2 V)} {ρ : ℕ}
+  (hm : ∀ (Q : Finset (Finset (Sym2 V))), TuzaSplit.SplitResidual.PurePacking E Q → Q.card ≤ ρ) :
+  ((TuzaSplit.ResidualGraph.graph E).cliqueFinset 3).card ≤ Fintype.card V * ρ
+'TuzaSplit.ResidualCount.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.score_eq.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] : TuzaSplit.ResidualCount.score G = ∑ e ∈ G.edgeFinset, ∑ v with v ∈ e, G.degree v
+'TuzaSplit.ResidualCount.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.flags_le.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] :
+  ∑ e ∈ G.edgeFinset, {T ∈ G.cliqueFinset 3 | e ∈ TuzaSplit.ResidualGraph.triangleEdges T}.card ≤
+    3 * (G.cliqueFinset 3).card
+'TuzaSplit.ResidualCount.flags_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.score_triangle_bound.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] :
+  TuzaSplit.ResidualCount.score G ≤ Fintype.card V * G.edgeFinset.card + 3 * (G.cliqueFinset 3).card
+'TuzaSplit.ResidualCount.score_triangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.score_bound.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {E : Finset (Sym2 V)}
+  (hE : E ⊆ TuzaSplit.SplitResidual.cliqueEdges) {ρ : ℕ}
+  (hm : ∀ (Q : Finset (Finset (Sym2 V))), TuzaSplit.SplitResidual.PurePacking E Q → Q.card ≤ ρ) :
+  TuzaSplit.ResidualCount.score (TuzaSplit.ResidualGraph.graph E) ≤ Fintype.card V * E.card + 3 * Fintype.card V * ρ
+'TuzaSplit.ResidualCount.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.score_bound_graph.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] {ρ : ℕ}
+  (hm : ∀ (Q : Finset (Finset (Sym2 V))), TuzaSplit.SplitResidual.PurePacking G.edgeFinset Q → Q.card ≤ ρ) :
+  TuzaSplit.ResidualCount.score G ≤ Fintype.card V * G.edgeFinset.card + 3 * Fintype.card V * ρ
+'TuzaSplit.ResidualCount.score_bound_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.packingNumber_spec.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] :
+  (∃ Q, TuzaSplit.SplitResidual.PurePacking G.edgeFinset Q ∧ Q.card = TuzaSplit.ResidualCount.packingNumber G) ∧
+    ∀ (Q : Finset (Finset (Sym2 V))),
+      TuzaSplit.SplitResidual.PurePacking G.edgeFinset Q → Q.card ≤ TuzaSplit.ResidualCount.packingNumber G
+'TuzaSplit.ResidualCount.packingNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.degree_square.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] :
+  TuzaSplit.ResidualCount.score G ≤
+    Fintype.card V * G.edgeFinset.card + 3 * Fintype.card V * TuzaSplit.ResidualCount.packingNumber G
+'TuzaSplit.ResidualCount.degree_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.cauchy.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  4 * G.edgeFinset.card ^ 2 ≤ Fintype.card V * TuzaSplit.ResidualCount.score G
+'TuzaSplit.ResidualCount.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.cauchy_edges.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {E : Finset (Sym2 V)}
+  (he : E ⊆ TuzaSplit.SplitResidual.cliqueEdges) :
+  4 * E.card ^ 2 ≤ Fintype.card V * TuzaSplit.ResidualCount.score (TuzaSplit.ResidualGraph.graph E)
+'TuzaSplit.ResidualCount.cauchy_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.density_test (n h m r : ℕ) (hn : 2 ≤ n) (he : m + h = n.choose 2) (hh : 96 * h + n ≤ 6 * n ^ 2)
+  (hs : 4 * m ^ 2 ≤ n ^ 2 * m + 3 * n ^ 2 * r) :
+  have x := TuzaSplit.OwnerFive.slack n m r;
+  x = 0 ∨ 4 * m + max 1 ((x - 2) ^ 2) + 1 < 2 * n.choose 2 + 8 * r + 4 + n
+'TuzaSplit.ResidualCount.density_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.density.{u_2, u_3} {K : Type u_2} {I : Type u_3} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K) (hh : 96 * TuzaSplit.Metrics.hostNumber N + Fintype.card K ≤ 6 * Fintype.card K ^ 2) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.ResidualCount.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.dense_cut.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {E : Finset (Sym2 V)}
+  (hE : E ⊆ TuzaSplit.SplitResidual.cliqueEdges)
+  (hd : ∀ (v : V), Fintype.card V < 2 * (TuzaSplit.ResidualGraph.graph E).degree v) :
+  ∃ c, 4 * (TuzaSplit.SplitResidual.internal E c).card + Fintype.card V ≤ 2 * E.card + 1
+'TuzaSplit.ResidualCount.dense_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.variance.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) :
+  have n := Fintype.card V;
+  have m := G.edgeFinset.card;
+  have d := G.degree v;
+  4 * m ^ 2 * n + 4 * m ^ 2 + n ^ 2 * d ^ 2 ≤ n ^ 2 * TuzaSplit.ResidualCount.score G + 4 * m * n * d
+'TuzaSplit.ResidualCount.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.density_exact.{u_2, u_3} {K : Type u_2} {I : Type u_3} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] (N : I → Finset K) (hh : 16 * TuzaSplit.Metrics.hostNumber N ≤ Fintype.card K ^ 2) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.ResidualCount.density_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.residual_packing.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M) (hh : TuzaSplit.SplitResidual.total M = TuzaSplit.Metrics.hostNumber N)
+  (Q : Finset (Finset (Sym2 K)))
+  (hq : TuzaSplit.SplitResidual.PurePacking (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M) Q) :
+  Q.card ≤ TuzaSplit.Metrics.nu N - TuzaSplit.Metrics.hostNumber N
+'TuzaSplit.ResidualCount.residual_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.residual_triangles.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hh : TuzaSplit.SplitResidual.total M = TuzaSplit.Metrics.hostNumber N) :
+  ((TuzaSplit.ResidualGraph.graph (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M)).cliqueFinset
+        3).card ≤
+    Fintype.card K * (TuzaSplit.Metrics.nu N - TuzaSplit.Metrics.hostNumber N)
+'TuzaSplit.ResidualCount.residual_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.residual_bound.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)}
+  (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hh : TuzaSplit.SplitResidual.total M = TuzaSplit.Metrics.hostNumber N) :
+  TuzaSplit.ResidualCount.score
+      (TuzaSplit.ResidualGraph.graph (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M)) ≤
+    3 * Fintype.card K * (TuzaSplit.Metrics.nu N - TuzaSplit.Metrics.hostNumber N) +
+      Fintype.card K * (TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M).card
+'TuzaSplit.ResidualCount.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.ResidualCount.density_quarter.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K]
+  [DecidableEq I] [Fintype I] (N : I → Finset K)
+  (hh : 64 * TuzaSplit.Metrics.hostNumber N ≤ 4 * Fintype.card K ^ 2 + Fintype.card K) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.ResidualCount.density_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.RootThree.cut_family.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (G : SimpleGraph K) [DecidableRel G.Adj]
+  (a : ℝ) (ha : 0 ≤ a) (hb : a ≤ 2) :
+  ∃ c,
+    2 * ↑(Fintype.card K) * ↑(TuzaSplit.SplitResidual.internal G.edgeFinset c).card +
+        a * ↑(TuzaSplit.ResidualCount.score G) ≤
+      2 * ↑(Fintype.card K) * ↑G.edgeFinset.card + 3 * a ^ 2 * ↑(G.cliqueFinset 3).card
+'TuzaSplit.RootThree.cut_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.RootThree.cut_bound.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (G : SimpleGraph K)
+  [DecidableRel G.Adj] :
+  ∃ c,
+    ↑(Fintype.card K) * ↑(TuzaSplit.SplitResidual.internal G.edgeFinset c).card +
+        ↑(TuzaSplit.ResidualCount.score G) / √3 ≤
+      ↑(Fintype.card K) * ↑G.edgeFinset.card + 2 * ↑(G.cliqueFinset 3).card
+'TuzaSplit.RootThree.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.RootThree.score_cut.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] {E : Finset (Sym2 K)}
+  (he : E ⊆ TuzaSplit.SplitResidual.cliqueEdges) {ρ : ℕ}
+  (hm : ∀ (Q : Finset (Finset (Sym2 K))), TuzaSplit.SplitResidual.PurePacking E Q → Q.card ≤ ρ)
+  (hs : 3 * Fintype.card K ^ 2 * E.card ^ 2 ≤ TuzaSplit.ResidualCount.score (TuzaSplit.ResidualGraph.graph E) ^ 2) :
+  ∃ c, (TuzaSplit.SplitResidual.internal E c).card ≤ 2 * ρ
+'TuzaSplit.RootThree.score_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.RootThree.dense_cut_root.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] {E : Finset (Sym2 K)}
+  (he : E ⊆ TuzaSplit.SplitResidual.cliqueEdges) {ρ : ℕ}
+  (hm : ∀ (Q : Finset (Finset (Sym2 K))), TuzaSplit.SplitResidual.PurePacking E Q → Q.card ≤ ρ)
+  (hd : 3 * Fintype.card K ^ 4 ≤ 16 * E.card ^ 2) : ∃ c, (TuzaSplit.SplitResidual.internal E c).card ≤ 2 * ρ
+'TuzaSplit.RootThree.dense_cut_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.RootThree.bipartize.{u_1} {K : Type u_1} [DecidableEq K] [Fintype K] (G : SimpleGraph K) [DecidableRel G.Adj]
+  (hd : 3 * Fintype.card K ^ 4 ≤ 16 * G.edgeFinset.card ^ 2) :
+  ∃ c, (TuzaSplit.SplitResidual.internal G.edgeFinset c).card ≤ 2 * TuzaSplit.ResidualCount.packingNumber G
+'TuzaSplit.RootThree.bipartize' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.RootThree.split_score.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] {N : I → Finset K} {M : I → Finset (Sym2 K)} (hM : TuzaSplit.SplitResidual.HostPacking N M)
+  (hm : TuzaSplit.SplitResidual.total M = TuzaSplit.Metrics.hostNumber N)
+  (hs :
+    have E := TuzaSplit.SplitResidual.cliqueEdges \ TuzaSplit.SplitResidual.bases M;
+    3 * Fintype.card K ^ 2 * E.card ^ 2 ≤ TuzaSplit.ResidualCount.score (TuzaSplit.ResidualGraph.graph E) ^ 2) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.RootThree.split_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaSplit.RootThree.split_density.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [DecidableEq I]
+  [Fintype I] (N : I → Finset K)
+  (hd : 3 * Fintype.card K ^ 4 ≤ 16 * ((Fintype.card K).choose 2 - TuzaSplit.Metrics.hostNumber N) ^ 2) :
+  TuzaSplit.Metrics.tau N ≤ 2 * TuzaSplit.Metrics.nu N
+'TuzaSplit.RootThree.split_density' depends on axioms: [propext, Classical.choice, Quot.sound]

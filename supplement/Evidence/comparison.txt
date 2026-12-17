@@ -1,0 +1,12 @@
+n note A B C
+32 48 52 64 57
+64 224 242 257 251
+90 461 497 507 510
+128 960 1033 1026 1051
+256 3968 4262 4100 4299
+512 16128 17304 16392 17378
+1152 82368 88323 82962 88489
+A earlier pairs passed 14052 first inconclusive n m lower upper 90 3508 1732 1734
+B earlier pairs passed 87 first inconclusive n m lower upper 16 104 46 48
+C earlier pairs passed 4558 first inconclusive n m lower upper 62 1656 812 814
+PASS padding inequalities for n=1003..1153

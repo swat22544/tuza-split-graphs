@@ -1,0 +1,16 @@
+Triangle covers in split graphs via maximum exterior packings
+Yilong Meng and Kailin Liu, 2026
+
+The root Apache License 2.0 applies to the original software in this
+repository. It does not license the paper, its typesetting source or the
+other files under paper/. All rights in the paper are reserved.
+
+The Lean formalization incorporates work from Juan Pablo Traverso Gianini:
+https://github.com/jtraverso/tuza-norin-sun-palomar/tree/ff6cb41ea764a0e308badfa88495d7c4a1aa6f5c/tuza
+Konig, SplitResidual, ResidualGraph and HalfCut are upstream modules.
+Movable adapts the covering argument. The upstream notices, including
+the Aristotle attribution in Konig, and both upstream licence files are
+retained in supplement/Lean/. See supplement/README.md for details.
+
+ResidualCount credits the density argument in the note by Casibus Perplexis:
+https://github.com/Ovidio1988/Erdos-167-Tuza/blob/44b710c944b04a76dced10cbf7e87af0311cdb5a/DENSE.md

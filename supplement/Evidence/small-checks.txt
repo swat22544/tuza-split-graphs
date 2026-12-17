@@ -1,0 +1,16 @@
+Theorem B maxima [None, None, None, None, -2, -3, -2, -7, -6, -11, -10, -11, -14, -12, -15, -11, -23, -28, -15, -31, -34, -19, -26, -31, -23, -43]
+local n=0 graphs=1 deficit_zero_tight=1
+local n=1 graphs=1 deficit_zero_tight=1
+local n=2 graphs=2 deficit_zero_tight=1
+local n=3 graphs=8 deficit_zero_tight=1
+local n=4 graphs=64 deficit_zero_tight=1
+local n=5 graphs=1024 deficit_zero_tight=1
+local n=6 graphs=32768 deficit_zero_tight=1
+split n=0 labelled_clique_unordered_hosts=4
+split n=1 labelled_clique_unordered_hosts=10
+split n=2 labelled_clique_unordered_hosts=35
+split n=3 labelled_clique_unordered_hosts=165
+split n=4 labelled_clique_unordered_hosts=969
+split n=5 labelled_clique_unordered_hosts=6545
+eight blocks u=1 n=32768 h=67129344 r=117409794 twice_gap=86008 x=35836 b=-134086676
+PASS local=33868 split=7728 eight_block_parameters=1000

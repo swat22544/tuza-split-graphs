@@ -1,0 +1,152 @@
+name = "tuza_milestone"
+version = "0.1.0"
+defaultTargets = ["Main"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
+
+[[lean_lib]]
+name = "Konig"
+
+[[lean_lib]]
+name = "SplitResidual"
+
+[[lean_lib]]
+name = "ResidualGraph"
+
+[[lean_lib]]
+name = "HalfCut"
+
+[[lean_lib]]
+name = "Movable"
+
+[[lean_lib]]
+name = "Blocks"
+
+[[lean_lib]]
+name = "MergePairs"
+
+[[lean_lib]]
+name = "BalancedCut"
+
+[[lean_lib]]
+name = "Uniform"
+
+[[lean_lib]]
+name = "AuditCore"
+
+[[lean_lib]]
+name = "Metrics"
+
+[[lean_lib]]
+name = "BoundK"
+
+[[lean_lib]]
+name = "SharpArithmetic"
+
+[[lean_lib]]
+name = "OwnerFive"
+
+[[lean_lib]]
+name = "PairFive"
+
+[[lean_lib]]
+name = "SaveFive"
+
+[[lean_lib]]
+name = "SharpBudget"
+
+[[lean_lib]]
+name = "BadFive"
+
+[[lean_lib]]
+name = "Redundant"
+
+[[lean_lib]]
+name = "TreeOwner"
+
+[[lean_lib]]
+name = "SaveFull"
+
+[[lean_lib]]
+name = "Peak"
+
+[[lean_lib]]
+name = "FourTight"
+
+[[lean_lib]]
+name = "HostMetric"
+
+[[lean_lib]]
+name = "MainFive"
+
+[[lean_lib]]
+name = "BiasedCut"
+
+[[lean_lib]]
+name = "Exposure"
+
+[[lean_lib]]
+name = "FairSigns"
+
+[[lean_lib]]
+name = "FirstPower"
+
+[[lean_lib]]
+name = "GroupSums"
+
+[[lean_lib]]
+name = "HallSurplus"
+
+[[lean_lib]]
+name = "Heavy"
+
+[[lean_lib]]
+name = "Imbalance"
+
+[[lean_lib]]
+name = "LockPower"
+
+[[lean_lib]]
+name = "NeighbourScore"
+
+[[lean_lib]]
+name = "PowerAverage"
+
+[[lean_lib]]
+name = "PowerBridge"
+
+[[lean_lib]]
+name = "PowerCalc"
+
+[[lean_lib]]
+name = "PowerDensity"
+
+[[lean_lib]]
+name = "PowerMain"
+
+[[lean_lib]]
+name = "Protected"
+
+[[lean_lib]]
+name = "ResidualCount"
+
+[[lean_lib]]
+name = "ResidualDensity"
+
+[[lean_lib]]
+name = "ResidualExact"
+
+[[lean_lib]]
+name = "ResidualMetric"
+
+[[lean_lib]]
+name = "ResidualQuarter"
+
+[[lean_lib]]
+name = "RootThree"
+
+[[lean_lib]]
+name = "Main"
